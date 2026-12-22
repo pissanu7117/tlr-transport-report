@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b48"><title>TLR V1.22 | รายงานการขนส่งสินค้า</title><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b48"><title>TLR V1.23 | รายงานการขนส่งสินค้า</title><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 .tollWrap{border:1px solid #c8d9ec;border-radius:13px;padding:13px;background:#f7fbff;margin-top:12px}
 .tollToggle,.tollAdd{width:100%;margin:11px 0 5px;padding:11px;border:1px solid #8db9de;border-radius:11px;font:700 14px inherit;min-height:44px;color:#1e5684;background:#e8f3fc}
@@ -199,7 +199,15 @@ button.save-default{background:#166fc9!important;color:#fff!important}
 #quickNav{position:sticky;top:0;z-index:100;background:#eff3f9;padding:7px 8px;box-shadow:0 3px 9px #112c5020}
 .quickNavInner{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 #quickNav button{padding:9px 2px;min-height:48px;font-size:clamp(11px,3vw,14px);line-height:1.3;background:#e0ebfa;color:#173d69;white-space:normal;overflow-wrap:anywhere}
-#quickNav button[aria-current]{background:#166fc9;color:white}
+/* V1.23 — distinct quick navigation colors with readable labels */
+#quickNav .quickNavInner button{background:var(--nav-bg);color:var(--nav-fg,#fff);font-weight:800;box-shadow:inset 0 0 0 1px #00000015}
+#quickNav .quickNavInner button[data-target="tripPanel"]{--nav-bg:#1759a6}
+#quickNav .quickNavInner button[data-target="farePanel"]{--nav-bg:#167347}
+#quickNav .quickNavInner button[data-target="ledgerPanel"]{--nav-bg:#b4470a}
+#quickNav .quickNavInner button[data-target="fuelLedgerPanel"]{--nav-bg:#f4c344;--nav-fg:#352300}
+#quickNav .quickNavInner button[data-target="historyPanel"]{--nav-bg:#7040a0}
+#quickNav .quickNavInner button[aria-current]{box-shadow:inset 0 0 0 2px var(--nav-fg,#fff),0 0 0 1px var(--nav-bg)}
+#quickNav .quickNavInner button:focus-visible{outline:2px solid #112c50;outline-offset:2px}
 #tripPanel,#farePanel,#ledgerPanel,#fuelLedgerPanel,#historyPanel,#editBanner{scroll-margin-top:calc(var(--quick-nav-height,64px) + 8px)}
 @media print{#quickNav{display:none!important}}
 
@@ -237,7 +245,7 @@ button.save-default{background:#166fc9!important;color:#fff!important}
  body.trip-search-print .searchSummary{font-size:10pt;break-after:avoid}
 }
 </style></head><body>
-<header class="restoredHeader"><img src="./header.jpg" alt="QLR รายงานการขนส่งสินค้า ภาพรถ Hino และเสือสีขาว"><span class="sr-only">รายงานการขนส่งสินค้า</span></header><div id="appNotice" style="padding:12px;background:#fff7df;color:#654900;font-size:13px"><b>TLR v1.22 · เว็บแอปออฟไลน์</b> — ข้อมูลเก็บแยกในแต่ละเครื่อง ก่อนย้ายจากไฟล์ HTML เดิม ให้กดสำรอง JSON ในโปรแกรมเก่าและนำเข้า JSON ในเว็บใหม่ สำรองข้อมูลเป็นประจำเพื่อป้องกันข้อมูลหาย</div>
+<header class="restoredHeader"><img src="./header.jpg" alt="QLR รายงานการขนส่งสินค้า ภาพรถ Hino และเสือสีขาว"><span class="sr-only">รายงานการขนส่งสินค้า</span></header><div id="appNotice" style="padding:12px;background:#fff7df;color:#654900;font-size:13px"><b>TLR v1.23 · เว็บแอปออฟไลน์</b> — ข้อมูลเก็บแยกในแต่ละเครื่อง ก่อนย้ายจากไฟล์ HTML เดิม ให้กดสำรอง JSON ในโปรแกรมเก่าและนำเข้า JSON ในเว็บใหม่ สำรองข้อมูลเป็นประจำเพื่อป้องกันข้อมูลหาย</div>
 <nav id="quickNav" aria-label="เมนูลัด"><div class="quickNavInner"><button type="button" data-target="tripPanel" aria-current="location">ข้อมูลเที่ยววิ่ง</button><button type="button" data-target="farePanel">ค่าขนส่ง</button><button type="button" data-target="ledgerPanel">ค่าทางด่วน</button><button type="button" data-target="fuelLedgerPanel">บันทึกน้ำมัน</button><button type="button" data-target="historyPanel">ประวัติเที่ยววิ่ง</button></div><form id="navTripSearch" class="navTripSearch" role="search"><label class="sr-only" for="navTripQuery">ค้นหางานย้อนหลัง</label><input id="navTripQuery" type="search" placeholder="ค้นหางานย้อนหลัง เช่น โคเบลโก้" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="ค้นหางาน"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form></nav>
 <main><section class="panel" id="tripPanel"><h2>บันทึกเที่ยววิ่ง</h2><p class="hint">ช่องผู้ว่าจ้าง สถานที่รับ และสถานที่ส่งจะแนะนำข้อความที่เคยบันทึก · กด × ข้างชื่อเพื่อลบจากรายการแนะนำ โดยจะถามยืนยันก่อนลบและไม่กระทบเที่ยววิ่งเดิม · กรอกข้อมูลแล้วตรวจผลคำนวณ ก่อนกด “บันทึกเพิ่มแถว” ข้อมูลจะถูกเก็บในเบราว์เซอร์ของเว็บทดลองนี้</p>
 <div class="fields"><label>วันที่<input id="date" type="date"></label><label>ประเภทงาน (รูปแบบรถ)<select id="vehicle"><option>6 ล้อ</option><option selected>6 ล้อพ่วง</option><option>10 ล้อ</option><option>10 ล้อพ่วง</option></select></label><label>ผู้ว่าจ้าง<span class="suggest-wrap"><input id="client" placeholder="ชื่อผู้ว่าจ้าง" autocomplete="off" aria-autocomplete="list" aria-controls="suggest-client" aria-expanded="false"><span id="suggest-client" class="suggest-list" role="listbox" hidden></span></span></label><label>สถานที่รับ<span class="suggest-wrap"><input id="pickup" placeholder="สถานที่รับสินค้า" autocomplete="off" aria-autocomplete="list" aria-controls="suggest-pickup" aria-expanded="false"><span id="suggest-pickup" class="suggest-list" role="listbox" hidden></span></span></label><label>สถานที่ส่ง<span class="suggest-wrap"><input id="dropoff" placeholder="สถานที่ส่งสินค้า" autocomplete="off" aria-autocomplete="list" aria-controls="suggest-dropoff" aria-expanded="false"><span id="suggest-dropoff" class="suggest-list" role="listbox" hidden></span></span></label></div>
